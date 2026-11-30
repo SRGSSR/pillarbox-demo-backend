@@ -36,9 +36,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          # Pinned to 22 instead of .nvmrc: see
-          # https://github.com/semantic-release/github/issues/1224
-          node-version: '22'
+          node-version-file: '.nvmrc'
 
       - name: Install semantic-release
         run: npm ci --ignore-scripts

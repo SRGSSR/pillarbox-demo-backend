@@ -25,7 +25,9 @@ class FullTextSearch(
   column: String,
   private val config: String = "simple",
 ) {
-  private val vector = "\"${table.tableName}\".\"$column\""
+  private fun quoted(str: String) = "\"$str\""
+
+  private val vector = "${quoted(table.tableName)}.${quoted(column)}"
 
   /**
    * Builds a `WHERE` predicate matching rows against [query].

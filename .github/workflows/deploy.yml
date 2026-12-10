@@ -31,13 +31,13 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
 
-      - name: Pull the selected version of the image
-        run: docker pull "$IMAGE:$VERSION"
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
+      # Retags in the registry without pulling: the image is arm64 only, which
+      # this amd64 runner cannot pull.
       - name: Tag the image as stable
-        run: |
-          docker tag "$IMAGE:$VERSION" "$IMAGE:stable"
-          docker push "$IMAGE:stable"
+        run: docker buildx imagetools create --tag "$IMAGE:stable" "$IMAGE:$VERSION"
 
       - name: ECS deployment
         env:

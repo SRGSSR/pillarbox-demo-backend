@@ -1,7 +1,7 @@
 [versions]
 #Plugins
 detekt = "2.0.0-alpha.7"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kover = "0.9.11"
 ktlint = "15.0.0"
 ktlint-cli = "1.8.0"
